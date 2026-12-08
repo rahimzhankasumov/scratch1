@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КиберАкадемия Юных Изобретателей • 2 класс</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        cyber: ['Orbitron', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-cyan-500/30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 to-fuchsia-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-cyan-500/30">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div>
+                <h1 class="font-cyber font-bold text-base sm:text-lg tracking-wider text-cyan-300" data-i18n="siteTitle">КИБЕРАКАДЕМИЯ // 2 КЛАСС</h1>
+                <p class="text-xs text-slate-400" data-i18n="siteSub">Цифровая грамотность и Scratch</p>
+            </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
+            <a href="#module-hw" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 text-slate-200 transition" data-i18n="navHw">1. Устройства ПК</a>
+            <a href="#module-sec" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 text-slate-200 transition" data-i18n="navSec">2. Киберзащита</a>
+            <a href="#module-scratch" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-fuchsia-400 text-slate-200 transition" data-i18n="navScratch">3. Мастерская Scratch</a>
+            <a href="#module-hw-submit" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-emerald-400 text-emerald-300 transition" data-i18n="navSubmit">Сдать ДЗ</a>
+            <a href="#module-test" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-amber-400 text-amber-300 transition" data-i18n="navTest">Тест и Грамота</a>
+            <a href="#ktp-section" onclick="openKtp()" class="px-3 py-1.5 rounded-lg btn-magenta text-white font-bold">
+                <i class="fa-solid fa-file-word mr-1"></i><span data-i18n="navKtp">КТП (Для учителя)</span>
+            </a>
+            <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 hover:bg-amber-500/30 transition">
+                <i class="fa-solid fa-cat mr-1"></i>Scratch Online
+            </a>
+            <button onclick="toggleLang()" id="lang-btn" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400 text-cyan-300 font-bold hover:bg-cyan-500/30 transition">
+                KZ / RU
+            </button>
+        </nav>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-8 space-y-12">
+
+    <!-- HERO & CADET PROFILE -->
+    <section class="cyber-panel p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/40 text-cyan-300 text-xs font-bold uppercase tracking-widest">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                <span data-i18n="badge">Образовательный HUD-портал • ГОСО РК</span>
+            </div>
+            <h2 class="font-cyber text-2xl sm:text-4xl font-black text-white leading-tight">
+                <span data-i18n="heroTitle1">КиберАкадемия</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500" data-i18n="heroTitle2">Юных Изобретателей</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="heroDesc">
+                Изучай устройство компьютера, правила безопасности в Интернете и программируй космические миссии в Scratch! Зарабатывай кибер-звёзды, отправляй проекты учителю и получи именную Грамоту.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+                <a href="#module-hw" class="px-5 py-3 rounded-xl btn-cyan text-slate-950 font-extrabold text-sm">
+                    <i class="fa-solid fa-rocket mr-2"></i><span data-i18n="btnStart">Начать миссию</span>
+                </a>
+                <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-slate-900 border border-amber-400/70 text-amber-300 hover:bg-amber-500/10 font-bold text-sm transition">
+                    <i class="fa-solid fa-up-right-from-square mr-2"></i><span data-i18n="btnOpenScratch">Открыть редактор Scratch</span>
+                </a>
+                <a href="#ktp-section" onclick="openKtp()" class="px-5 py-3 rounded-xl bg-slate-900 border border-fuchsia-400/70 text-fuchsia-300 hover:bg-fuchsia-500/10 font-bold text-sm transition">
+                    <i class="fa-solid fa-table-list mr-2"></i><span data-i18n="btnTeacherKtp">КТП и практика (Word)</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- CADET CARD -->
+        <div class="lg:col-span-5 bg-slate-900/90 border border-cyan-500/40 rounded-2xl p-5 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <span class="font-cyber text-sm font-bold text-cyan-300"><i class="fa-solid fa-id-card mr-2"></i><span data-i18n="cadetTitle">ВИЗИТКА КАДЕТА</span></span>
+                <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 font-bold text-sm">
+                    <i class="fa-solid fa-star mr-1"></i><span id="star-count">0</span> / 25
+                </span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1" data-i18n="lblName">Имя и фамилия ученика</label>
+                    <input type="text" id="student-name" oninput="syncCertName()" placeholder="Алихан Сериков" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1" data-i18n="lblClass">Класс</label>
+                    <select id="student-class" onchange="syncCertName()" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 text-sm text-white outline-none">
+                        <option value="2 «А»">2 «А»</option>
+                        <option value="2 «Б»">2 «Б»</option>
+                        <option value="2 «В»">2 «В»</option>
+                        <option value="2 «Г»">2 «Г»</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5" data-i18n="lblAvatar">Выбери кибер-аватара:</label>
+                <div class="grid grid-cols-4 gap-2 text-center" id="avatar-picker">
+                    <button type="button" onclick="selectAvatar(this, '🐱')" class="avatar-btn p-2 rounded-xl bg-cyan-500/20 border-2 border-cyan-400 text-2xl">🐱</button>
+                    <button type="button" onclick="selectAvatar(this, '🤖')" class="avatar-btn p-2 rounded-xl bg-slate-950 border border-slate-700 text-2xl hover:border-cyan-400">🤖</button>
+                    <button type="button" onclick="selectAvatar(this, '🐆')" class="avatar-btn p-2 rounded-xl bg-slate-950 border border-slate-700 text-2xl hover:border-cyan-400">🐆</button>
+                    <button type="button" onclick="selectAvatar(this, '🦉')" class="avatar-btn p-2 rounded-xl bg-slate-950 border border-slate-700 text-2xl hover:border-cyan-400">🦉</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 1: HARDWARE -->
+    <section id="module-hw" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <span class="text-xs font-cyber text-cyan-400 tracking-widest uppercase">MODULE 01 // HARDWARE</span>
+                <h3 class="text-2xl font-extrabold text-white" data-i18n="m1Title">Устройства ввода и вывода информации</h3>
+            </div>
+            <span class="text-xs text-slate-400" data-i18n="m1Hint">Нажми на карточку для озвучки • Пройди сортировщик ниже</span>
+        </div>
+
+        <div id="devices-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+
+        <!-- SORTER MINI-GAME -->
+        <div class="cyber-panel p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-bold text-cyan-300"><i class="fa-solid fa-gamepad mr-2"></i><span data-i18n="sorterTitle">Тренажёр: Определи тип устройства (+10 звёзд)</span></h4>
+                <button onclick="resetSorter()" class="text-xs px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300" data-i18n="btnReset">Сбросить</button>
+            </div>
+            <div id="sorter-box" class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950/90 p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-3">
+                    <span id="sorter-icon" class="text-4xl">⌨️</span>
+                    <div>
+                        <div id="sorter-name" class="font-bold text-lg text-white">Клавиатура</div>
+                        <div id="sorter-progress" class="text-xs text-slate-400">Устройство 1 из 10</div>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="answerSorter('in')" class="px-4 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400 text-cyan-300 font-bold text-sm hover:bg-cyan-500/30">
+                        <i class="fa-solid fa-right-to-bracket mr-1"></i><span data-i18n="btnInput">Устройство ВВОДА</span>
+                    </button>
+                    <button onclick="answerSorter('out')" class="px-4 py-2.5 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400 text-fuchsia-300 font-bold text-sm hover:bg-fuchsia-500/30">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i><span data-i18n="btnOutput">Устройство ВЫВОДА</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 2: CYBER SAFETY -->
+    <section id="module-sec" class="space-y-5">
+        <div>
+            <span class="text-xs font-cyber text-fuchsia-400 tracking-widest uppercase">MODULE 02 // CYBER SHIELD</span>
+            <h3 class="text-2xl font-extrabold text-white" data-i18n="m2Title">Кибербезопасность и гигиена за компьютером</h3>
+        </div>
+        <div id="safety-grid" class="grid md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- MODULE 3: SCRATCH + WRITTEN PRACTICALS -->
+    <section id="module-scratch" class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <span class="text-xs font-cyber text-amber-400 tracking-widest uppercase">MODULE 03 // SCRATCH LAB</span>
+                <h3 class="text-2xl font-extrabold text-white" data-i18n="m3Title">Мастерская Scratch: Миссии и Практические работы</h3>
+            </div>
+            <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl btn-cyan text-slate-950 font-extrabold text-sm">
+                <i class="fa-solid fa-up-right-from-square mr-2"></i><span data-i18n="btnLaunchScratch">Запустить Scratch Online (scratch.mit.edu)</span>
+            </a>
+        </div>
+
+        <!-- INTERACTIVE SIMULATOR -->
+        <div class="cyber-panel p-6 grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-4">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="loadMission(1)" id="m-tab-1" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs">Миссия 1: Циклы</button>
+                    <button onclick="loadMission(2)" id="m-tab-2" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs">Миссия 2: Ветвление</button>
+                    <button onclick="loadMission(3)" id="m-tab-3" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs">Миссия 3: Координаты X/Y</button>
+                </div>
+                <h4 id="mission-title" class="text-lg font-bold text-cyan-300">Миссия 1: Сбор энерго-звёзд с помощью цикла</h4>
+                <p id="mission-desc" class="text-sm text-slate-300">Нажми на блок цикла «Повторить 4 раза», чтобы дрон-кот собрал все звёзды без лишних команд.</p>
+                <div id="mission-blocks" class="space-y-2 max-w-md"></div>
+            </div>
+            <div class="lg:col-span-5 bg-slate-950 border border-cyan-500/40 rounded-2xl p-4 relative h-56 flex flex-col justify-between overflow-hidden">
+                <div class="flex justify-between text-xs font-mono text-cyan-400">
+                    <span>STAGE 160x160</span>
+                    <span id="stage-vars">Очки: 0 | X: -60, Y: 0</span>
+                </div>
+                <div class="relative flex-1 flex items-center justify-center">
+                    <div id="sprite-actor" class="text-4xl transition-all duration-500 transform -translate-x-12">🐱</div>
+                    <div id="stage-target" class="text-3xl ml-16">⭐</div>
+                </div>
+                <div id="stage-status" class="text-xs text-center text-emerald-400 font-semibold">Готов к запуску скрипта...</div>
+            </div>
+        </div>
+
+        <!-- TEXT PRACTICAL ASSIGNMENTS FOR SCRATCH -->
+        <div class="space-y-3">
+            <h4 class="text-lg font-bold text-amber-300"><i class="fa-solid fa-book-open mr-2"></i><span data-i18n="pracTextHeading">Пошаговые текстовые практические работы для выполнения в Scratch</span></h4>
+            <div id="scratch-practicals-list" class="grid md:grid-cols-3 gap-4"></div>
+        </div>
+    </section>
+
+    <!-- HOMEWORK SUBMISSION TERMINAL -->
+    <section id="module-hw-submit" class="cyber-panel p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+            <div>
+                <span class="text-xs font-cyber text-emerald-400 tracking-widest uppercase">HOMEWORK UPLINK // SEND TO TEACHER</span>
+                <h3 class="text-2xl font-extrabold text-white" data-i18n="hwTitle">Сдача готового домашнего задания учителю</h3>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">Поддержка .sb3, .png, .jpg, .pdf, .docx</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1" data-i18n="hwTeacherEmailLbl">Почта учителя (Email для отправки):</label>
+                    <input type="email" id="teacher-email" oninput="saveTeacherEmail()" value="kassymovrakhimzhan@gmail.com" placeholder="teacher@school.kz" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1" data-i18n="hwSelectTaskLbl">Выбери выполненную работу:</label>
+                    <select id="hw-task-select" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 text-sm text-white outline-none">
+                        <option value="Практическая работа №1 (Scratch: Циклы)">Практическая работа №1 (Scratch: Циклы)</option>
+                        <option value="Практическая работа №2 (Scratch: Ветвление Если-То-Иначе)">Практическая работа №2 (Scratch: Ветвление Если-То-Иначе)</option>
+                        <option value="Практическая работа №3 (Scratch: Координаты X/Y и Очки)">Практическая работа №3 (Scratch: Координаты X/Y и Очки)</option>
+                        <option value="Тренажёр: Устройства ввода/вывода и Киберзащита">Тренажёр: Устройства ввода/вывода и Киберзащита</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1" data-i18n="hwCommentLbl">Комментарий ученика (необязательно):</label>
+                    <textarea id="hw-comment" rows="2" placeholder="Здравствуйте! Отправляю свой проект Scratch..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 text-sm text-white outline-none"></textarea>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
+                <label for="hw-file-input" id="drop-zone" class="flex-1 border-2 border-dashed border-cyan-500/50 hover:border-emerald-400 rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer bg-slate-950/70 transition">
+                    <i class="fa-solid fa-cloud-arrow-up text-4xl text-cyan-400 mb-2"></i>
+                    <p class="font-bold text-sm text-white" id="file-label-title" data-i18n="hwDropTitle">Нажми сюда или перетащи файл проекта (.sb3)</p>
+                    <p class="text-xs text-slate-400 mt-1" id="file-label-sub">В Scratch нажми: Файл → Сохранить на свой компьютер</p>
+                    <input type="file" id="hw-file-input" accept=".sb3,.sb2,.png,.jpg,.jpeg,.pdf,.doc,.docx,.zip" class="hidden" onchange="handleFileSelect(this)">
+                </label>
+
+                <div class="flex flex-wrap gap-3">
+                    <button type="button" onclick="sendHomeworkEmail()" class="flex-1 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/30 transition">
+                        <i class="fa-solid fa-paper-plane mr-2"></i><span data-i18n="btnSendMail">Отправить на почту учителю</span>
+                    </button>
+                    <button type="button" onclick="copyHomeworkReport()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition">
+                        <i class="fa-solid fa-copy mr-1"></i><span data-i18n="btnCopyReport">Скопировать отчёт</span>
+                    </button>
+                </div>
+                <p id="hw-status-msg" class="text-xs text-emerald-300 hidden"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL TEST & CERTIFICATE -->
+    <section id="module-test" class="grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 cyber-panel p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-white"><i class="fa-solid fa-clipboard-check text-amber-400 mr-2"></i><span data-i18n="testTitle">Итоговый тест (12 вопросов)</span></h3>
+                <span id="test-score-badge" class="px-3 py-1 rounded-full bg-slate-800 text-xs font-bold text-cyan-300">0 / 12</span>
+            </div>
+            <div id="quiz-container" class="space-y-4 max-h-[500px] overflow-y-auto pr-2"></div>
+            <button onclick="checkQuiz()" class="w-full py-3 rounded-xl btn-cyan text-slate-950 font-extrabold text-sm">
+                <i class="fa-solid fa-award mr-2"></i><span data-i18n="btnCheckQuiz">Проверить ответы и открыть Грамоту</span>
+            </button>
+        </div>
+
+        <!-- CERTIFICATE -->
+        <div class="lg:col-span-5 space-y-3">
+            <div id="cert-print-area" class="bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950 border-2 border-amber-400/80 rounded-2xl p-6 text-center space-y-3 shadow-2xl">
+                <div class="text-xs font-cyber tracking-widest text-amber-400 uppercase">CYBER ACADEMY CERTIFICATE</div>
+                <div class="text-4xl" id="cert-avatar">🐱</div>
+                <h4 class="text-2xl font-black text-white tracking-wide" data-i18n="certHeading">ГРАМОТА</h4>
+                <p class="text-xs text-slate-300" data-i18n="certSub">Награждается ученик(ца) <span id="cert-class-val" class="font-bold text-cyan-300">2 «А»</span> класса</p>
+                <div id="cert-name-val" class="text-xl font-extrabold text-amber-300 border-b border-amber-400/40 pb-1">Юный Изобретатель</div>
+                <p class="text-xs text-slate-300 leading-relaxed" data-i18n="certBody">
+                    за успешное прохождение интерактивного курса «Цифровая грамотность и основы программирования в Scratch» в КиберАкадемии.
+                </p>
+                <div class="flex justify-between items-center pt-3 text-[11px] text-slate-400 border-t border-slate-800">
+                    <span>Результат: <strong id="cert-stars" class="text-amber-300">0 ★</strong></span>
+                    <span id="cert-year"></span>
+                </div>
+            </div>
+            <button onclick="window.print()" class="w-full py-3 rounded-xl btn-magenta text-white font-bold text-sm">
+                <i class="fa-solid fa-print mr-2"></i><span data-i18n="btnPrintCert">Распечатать / Сохранить PDF (А4)</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- KTP SECTION FOR TEACHER -->
+    <section id="ktp-section" class="cyber-panel p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <span class="text-xs font-cyber text-fuchsia-400 tracking-widest uppercase">TEACHER METHODICAL HUB // ГОСО РК</span>
+                <h3 class="text-2xl font-extrabold text-white" data-i18n="ktpTitle">Календарно-тематический план (КТП) с практикой</h3>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <button onclick="downloadKtpWord()" class="px-5 py-3 rounded-xl btn-magenta text-white font-extrabold text-sm">
+                    <i class="fa-solid fa-file-word mr-2"></i><span data-i18n="btnDownloadWord">Скачать для MS Word (.doc)</span>
+                </button>
+                <button onclick="toggleKtpBody()" id="ktp-toggle-btn" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm">
+                    <i class="fa-solid fa-chevron-up mr-1"></i><span data-i18n="btnToggleKtp">Свернуть / Развернуть</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="ktp-body" class="space-y-4">
+            <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+                <div>
+                    <p class="font-bold text-cyan-300">МИНИСТЕРСТВО ПРОСВЕЩЕНИЯ РЕСПУБЛИКИ КАЗАХСТАН</p>
+                    <p>Предмет: Цифровая грамотность • Класс: 2 класс</p>
+                    <p>Языки обучения: Русский / Казахский (двуязычный курс)</p>
+                </div>
+                <div class="md:text-right">
+                    <p>УТВЕРЖДАЮ: Директор школы _______________ «___» ________ 20___ г.</p>
+                    <p>РАССМОТРЕНО на заседании МО информатики Протокол № ___ от «___» ____ 20___ г.</p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-cyan-500/30">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm" id="ktp-table">
+                    <thead>
+                        <tr class="bg-slate-900 text-cyan-300 border-b border-cyan-500/40">
+                            <th class="p-3 border-r border-slate-800">№</th>
+                            <th class="p-3 border-r border-slate-800" data-i18n="thMod">Раздел / Модуль</th>
+                            <th class="p-3 border-r border-slate-800" data-i18n="thTopic">Тема занятия</th>
+                            <th class="p-3 border-r border-slate-800" data-i18n="thGoal">Цели обучения (ГОСО РК)</th>
+                            <th class="p-3 border-r border-slate-800 bg-cyan-950/60 text-cyan-200" data-i18n="thPrac">Практика (отдельный блок заданий)</th>
+                            <th class="p-3 border-r border-slate-800 text-center" data-i18n="thTotalH">Всего часов</th>
+                            <th class="p-3 border-r border-slate-800 text-center text-amber-300" data-i18n="thTheoryH">Теория</th>
+                            <th class="p-3 border-r border-slate-800 text-center text-emerald-300" data-i18n="thPracH">Практика (ч.)</th>
+                            <th class="p-3 text-center" data-i18n="thDate">Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ktp-tbody" class="divide-y divide-slate-800 bg-slate-950/70"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-400">
+    <p>КиберАкадемия Юных Изобретателей • Цифровая грамотность (2 класс) • <span id="footer-year"></span></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
